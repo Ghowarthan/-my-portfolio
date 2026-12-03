@@ -1,24 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import './ProfilePage.css';
 
 import ProfileBanner from './ProfileBanner';
 import TopPicksRow from './TopPicksRow';
 import ContinueWatching from './ContinueWatching';
+import { getProfileConfig, normalizeProfile, saveActiveProfile } from '../profiles';
 
-export type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventurer';
+export type { ProfileType } from '../profiles';
 
 const ProfilePage: React.FC = () => {
   const location = useLocation();
-  const backgroundGif = location.state?.backgroundGif || "https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif";
   const { profileName } = useParams<{ profileName: string }>();
+  const normalizedProfile = normalizeProfile(profileName);
 
-  let normalizedProfile: ProfileType = 'recruiter';
-  if (profileName === 'developer' || profileName === 'stalker' || profileName === 'adventurer') {
-    normalizedProfile = profileName;
-  } else if (profileName === 'adventure') {
-    normalizedProfile = 'adventurer';
-  }
+  // Fall back to the profile's own GIF so a refresh or shared link keeps the right background.
+  const backgroundGif = location.state?.backgroundGif || getProfileConfig(normalizedProfile).backgroundGif;
+
+  useEffect(() => {
+    saveActiveProfile(normalizedProfile);
+  }, [normalizedProfile]);
 
   return (
     <>

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './ContinueWatching.css';
+import { ProfileType } from '../profiles';
 
-export type ProfileType = 'recruiter' | 'developer' | 'stalker' | 'adventurer';
+export type { ProfileType };
 
 interface ContinueWatchingProps {
   profile: ProfileType;
@@ -40,7 +41,7 @@ const ContinueWatching: React.FC<ContinueWatchingProps> = ({ profile }) => {
 
   return (
     <div className="continue-watching-row">
-      <h2 className="row-title">Continue Watching for {profile}</h2>
+      <h2 className="row-title">Continue Watching for {profile.charAt(0).toUpperCase() + profile.slice(1)}</h2>
       <div className="card-row">
         {continueWatching.map((pick, index) => (
           <Link to={pick.link} key={index} className="pick-card">

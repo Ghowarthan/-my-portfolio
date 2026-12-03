@@ -11,14 +11,17 @@ import {
   FaFileAlt
 } from 'react-icons/fa';
 import './Navbar.css';
-import blueImage from '../images/blue.png';
+import { getActiveProfile, getProfileConfig } from '../profiles';
 
 const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const profileImage = location.state?.profileImage || blueImage;
+  // Router state is lost when moving between pages, so fall back to the profile remembered for this tab.
+  const activeProfile = getActiveProfile();
+  const profileImage = location.state?.profileImage || getProfileConfig(activeProfile).image;
+  const homePath = activeProfile ? `/profile/${activeProfile}` : '/browse';
 
   const handleScroll = () => {
     setIsScrolled(window.scrollY > 80);
@@ -53,7 +56,7 @@ const Navbar: React.FC = () => {
             </span>
           </Link>
           <ul className="navbar-links">
-            <li><Link to="/browse">Home</Link></li>
+            <li><Link to={homePath}>Home</Link></li>
             <li><Link to="/work-experience">Experience</Link></li>
             <li><Link to="/projects">Projects</Link></li>
             <li><Link to="/skills">Skills</Link></li>
@@ -63,11 +66,17 @@ const Navbar: React.FC = () => {
           </ul>
         </div>
         <div className="navbar-right">
-          <div className="hamburger" onClick={toggleSidebar}>
+          <button
+            type="button"
+            className="hamburger"
+            onClick={toggleSidebar}
+            aria-label={isSidebarOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isSidebarOpen}
+          >
             <div></div>
             <div></div>
             <div></div>
-          </div>
+          </button>
           <img
             src={profileImage}
             alt="Profile"
@@ -95,7 +104,7 @@ const Navbar: React.FC = () => {
           </span>
         </div>
         <ul>
-          <li><Link to="/browse" onClick={closeSidebar}><FaHome /> Home</Link></li>
+          <li><Link to={homePath} onClick={closeSidebar}><FaHome /> Home</Link></li>
           <li><Link to="/work-experience" onClick={closeSidebar}><FaBriefcase /> Experience & Education</Link></li>
           <li><Link to="/projects" onClick={closeSidebar}><FaProjectDiagram /> Projects</Link></li>
           <li><Link to="/skills" onClick={closeSidebar}><FaTools /> Skills</Link></li>

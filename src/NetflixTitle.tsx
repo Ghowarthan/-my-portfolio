@@ -35,7 +35,19 @@ const NetflixTitle: React.FC = () => {
   }, [isClicked, navigate]);
 
   return (
-    <div className="netflix-container" onClick={handlePlaySound} role="button" tabIndex={0}>
+    <div
+      className="netflix-container"
+      onClick={handlePlaySound}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handlePlaySound();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="Start the portfolio intro"
+    >
       <svg
         className={`netflix-logo ${isClicked ? 'animate' : ''}`}
         viewBox="0 0 1000 300"

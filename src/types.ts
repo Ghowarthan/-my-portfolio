@@ -26,11 +26,24 @@ export interface TimelineItem {
   dateRange: string;
 }
 
+export type ProjectStatus = 'Completed' | 'In Progress' | 'Planned';
+
 export interface Project {
   title: string;
   description: string;
+  /** Comma-separated list, e.g. "Python, OpenCV, ROS 2" */
   techUsed: string;
-  image: { url: string };
+  /** Must match one of the names in `projectCategories` (staticData.ts) */
+  category: string;
+  status: ProjectStatus;
+  /** Optional photo. Projects without one get a generated title card. */
+  image?: { url: string };
+  /** Optional icon key for the generated title card (see Projects.tsx `cardIcons`) */
+  icon?: string;
+  /** Optional course tag, e.g. "RAS 545 · Lab 3" */
+  course?: string;
+  /** Optional link to a repo, report or demo video */
+  link?: string;
 }
 
 export interface Certification {

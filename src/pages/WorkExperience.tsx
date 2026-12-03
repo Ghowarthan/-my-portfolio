@@ -61,7 +61,8 @@ const WorkExperience: React.FC = () => {
       <VerticalTimeline key={activeTab}>
         {filteredItems.map((item, index) => {
           const isEducation = item.timelineType === 'education';
-          const isCurrent = index === 0;
+          // Highlight roles that are still ongoing (e.g. "Aug 2026 - Present"), not just whichever item is listed first.
+          const isCurrent = !isEducation && /present/i.test(item.dateRange);
 
           return (
             <VerticalTimelineElement

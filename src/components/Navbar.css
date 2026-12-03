@@ -8,6 +8,7 @@
   color: #fff;
   position: fixed;
   width: 100%;
+  box-sizing: border-box; /* keep the 20px padding inside the viewport width */
   top: 0;
   background-image: linear-gradient(180deg, rgb(0 0 1 / 90%) 10%, transparent 100%);
   padding: 20px;
@@ -57,7 +58,7 @@
   height: 30px;
   border-radius: 15%;
   transition: transform 0.3s;
-  margin-right: 3rem;
+  margin-right: 0.5rem; /* was 3rem while the navbar overflowed the viewport by 40px */
   cursor: pointer;
 }
 
@@ -89,6 +90,10 @@
   .hamburger {
     display: block;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-right: 12px;
   }
 
   .hamburger div {

@@ -20,7 +20,8 @@ import {
   FaTasks,
   FaIndustry,
   FaComments,
-  FaUsers
+  FaUsers,
+  FaDraftingCompass
 } from 'react-icons/fa';
 import {
   SiCplusplus,
@@ -46,6 +47,7 @@ const iconMap: { [key: string]: JSX.Element } = {
   SiSolidworks: <FaCogs />,
   SiAnsys: <SiAnsys />,
   SiAutodesk: <SiAutodesk />,
+  FaDraftingCompass: <FaDraftingCompass />,
   FaCogs: <FaCogs />,
   FaMap: <FaMap />,
   FaFileAlt: <FaFileAlt />,
