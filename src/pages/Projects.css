@@ -234,32 +234,6 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-.project-status {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
-}
-
-.status-completed { color: #46d369; }
-.status-in-progress { color: #f5c518; }
-.status-planned { color: #9ab8ff; }
-
-.filter-chip.active.status-completed,
-.filter-chip.active.status-in-progress,
-.filter-chip.active.status-planned {
-  color: #fff;
-}
-
 .project-details {
   display: flex;
   flex-direction: column;

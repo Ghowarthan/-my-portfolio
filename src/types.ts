@@ -26,8 +26,6 @@ export interface TimelineItem {
   dateRange: string;
 }
 
-export type ProjectStatus = 'Completed' | 'In Progress' | 'Planned';
-
 export interface Project {
   title: string;
   description: string;
@@ -35,7 +33,6 @@ export interface Project {
   techUsed: string;
   /** Must match one of the names in `projectCategories` (staticData.ts) */
   category: string;
-  status: ProjectStatus;
   /** Optional photo. Projects without one get a generated title card. */
   image?: { url: string };
   /** Optional icon key for the generated title card (see Projects.tsx `cardIcons`) */

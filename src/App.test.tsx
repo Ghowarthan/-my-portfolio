@@ -20,7 +20,7 @@ test('every project uses a known category', () => {
   });
 });
 
-test('projects page lists every project and filters by status and search', async () => {
+test('projects page lists every project and filters by category and search', async () => {
   render(
     <MemoryRouter>
       <Projects />
@@ -30,14 +30,17 @@ test('projects page lists every project and filters by status and search', async
   expect(await screen.findByText('Maze-Solving Robot with Dobot Arm')).toBeInTheDocument();
   expect(screen.getAllByRole('article')).toHaveLength(projectsData.length);
 
-  // Status filter: only completed projects remain.
-  fireEvent.click(screen.getByRole('button', { name: /^Completed/ }));
-  const completedCount = projectsData.filter(p => p.status === 'Completed').length;
-  expect(screen.getAllByRole('article')).toHaveLength(completedCount);
+  // No status badges are shown.
+  expect(screen.queryByText(/^(Completed|In Progress|Planned)$/)).not.toBeInTheDocument();
+
+  // Category filter: only coursework remains.
+  fireEvent.click(screen.getByRole('button', { name: /^Coursework \(ASU\)/ }));
+  const courseworkCount = projectsData.filter(p => p.category === 'Coursework (ASU)').length;
+  expect(screen.getAllByRole('article')).toHaveLength(courseworkCount);
   expect(screen.queryByText('Smart Factory Digital Twin – NVIDIA Omniverse')).not.toBeInTheDocument();
 
   // Search narrows further; clearing filters restores everything.
-  fireEvent.click(screen.getByRole('button', { name: /^All statuses/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^All projects/ }));
   fireEvent.change(screen.getByLabelText('Search projects'), { target: { value: 'dobot' } });
   expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
   screen.getAllByRole('article').forEach(card => {

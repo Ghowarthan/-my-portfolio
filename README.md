@@ -64,9 +64,8 @@
 ## ✏️ Updating Projects
 
 All project content lives in `src/staticData.ts` (`projectsData`). Each project has a `category`
-(one of `projectCategories`) and a `status` of `Completed`, `In Progress` or `Planned`; the Projects
-page groups, counts and filters them automatically. Add an optional `image`, `course` or `link`
-to any project.
+(one of `projectCategories`); the Projects page groups, counts and filters them automatically.
+Add an optional `image`, `course` or `link` to any project.
 
 ---
 

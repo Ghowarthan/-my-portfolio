@@ -10,7 +10,6 @@ import {
   FaCalendarAlt,
   FaCarSide,
   FaChartLine,
-  FaCheckCircle,
   FaClipboardCheck,
   FaCog,
   FaCogs,
@@ -21,14 +20,12 @@ import {
   FaFire,
   FaGraduationCap,
   FaHelicopter,
-  FaHourglassHalf,
   FaIndustry,
   FaLayerGroup,
   FaMicrochip,
   FaPlane,
   FaPrint,
   FaPuzzlePiece,
-  FaRegClock,
   FaRobot,
   FaRocket,
   FaRoute,
@@ -43,7 +40,7 @@ import {
   FaVial,
   FaWarehouse
 } from 'react-icons/fa';
-import { Project, ProjectStatus } from '../types';
+import { Project } from '../types';
 import { getProjects } from '../queries/getProjects';
 import { projectCategories } from '../staticData';
 
@@ -99,16 +96,6 @@ const cardIcons: Record<string, IconType> = {
   vial: FaVial
 };
 
-const statusOrder: ProjectStatus[] = ['Completed', 'In Progress', 'Planned'];
-
-const statusIcons: Record<ProjectStatus, IconType> = {
-  'Completed': FaCheckCircle,
-  'In Progress': FaHourglassHalf,
-  'Planned': FaRegClock
-};
-
-const statusClass = (status: ProjectStatus) => `status-${status.toLowerCase().replace(/\s+/g, '-')}`;
-
 const splitTech = (techUsed: string) =>
   techUsed.split(',').map(t => t.trim()).filter(Boolean);
 
@@ -128,7 +115,6 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
   const [imageFailed, setImageFailed] = useState(false);
   const meta = categoryMeta[project.category] || fallbackMeta;
   const PosterIcon = (project.icon && cardIcons[project.icon]) || meta.icon;
-  const StatusIcon = statusIcons[project.status];
   const showImage = project.image?.url && !imageFailed;
 
   return (
@@ -154,9 +140,6 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
             <span className="project-poster-label">{project.category}</span>
           </div>
         )}
-        <span className={`project-status ${statusClass(project.status)}`}>
-          <StatusIcon aria-hidden="true" /> {project.status}
-        </span>
       </div>
 
       <div className="project-details">
@@ -181,7 +164,6 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 const Projects: React.FC = () => {
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
-  const [activeStatus, setActiveStatus] = useState<ProjectStatus | typeof ALL>(ALL);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -209,10 +191,9 @@ const Projects: React.FC = () => {
     if (!projects) return [];
     return projects.filter(p =>
       (activeCategory === ALL || p.category === activeCategory) &&
-      (activeStatus === ALL || p.status === activeStatus) &&
       matchesQuery(p, query)
     );
-  }, [projects, activeCategory, activeStatus, query]);
+  }, [projects, activeCategory, query]);
 
   if (!projects) {
     return <div className="projects-loading">Loading...</div>;
@@ -223,11 +204,9 @@ const Projects: React.FC = () => {
     .filter(section => section.items.length > 0);
 
   const countByCategory = (category: string) => projects.filter(p => p.category === category).length;
-  const countByStatus = (status: ProjectStatus) => projects.filter(p => p.status === status).length;
 
   const resetFilters = () => {
     setActiveCategory(ALL);
-    setActiveStatus(ALL);
     setQuery('');
   };
 
@@ -253,31 +232,6 @@ const Projects: React.FC = () => {
           />
         </div>
 
-        <div className="projects-filter-row" role="group" aria-label="Filter by status">
-          <button
-            type="button"
-            className={`filter-chip ${activeStatus === ALL ? 'active' : ''}`}
-            aria-pressed={activeStatus === ALL}
-            onClick={() => setActiveStatus(ALL)}
-          >
-            All statuses <span className="chip-count">{projects.length}</span>
-          </button>
-          {statusOrder.filter(s => countByStatus(s) > 0).map(status => {
-            const Icon = statusIcons[status];
-            return (
-              <button
-                type="button"
-                key={status}
-                className={`filter-chip ${statusClass(status)} ${activeStatus === status ? 'active' : ''}`}
-                aria-pressed={activeStatus === status}
-                onClick={() => setActiveStatus(status)}
-              >
-                <Icon aria-hidden="true" /> {status} <span className="chip-count">{countByStatus(status)}</span>
-              </button>
-            );
-          })}
-        </div>
-
         <div className="projects-filter-row" role="group" aria-label="Filter by category">
           <button
             type="button"
@@ -285,7 +239,7 @@ const Projects: React.FC = () => {
             aria-pressed={activeCategory === ALL}
             onClick={() => setActiveCategory(ALL)}
           >
-            All categories
+            All projects <span className="chip-count">{projects.length}</span>
           </button>
           {categories.map(category => (
             <button
